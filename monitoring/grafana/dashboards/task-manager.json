@@ -1,0 +1,33 @@
+{
+  "id": null,
+  "uid": "task-manager-overview",
+  "title": "Task Manager API - Student Name - Student ID",
+  "tags": ["ESOF401", "task-manager"],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP Requests per Second",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(rate(task_manager_http_requests_total[1m]))", "legendFormat": "requests/sec", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Average Response Time (seconds)",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "sum(rate(task_manager_http_request_duration_seconds_sum[5m])) / sum(rate(task_manager_http_request_duration_seconds_count[5m]))", "legendFormat": "average response time", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "HTTP Requests by Status Code",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 9},
+      "targets": [{"expr": "sum by (http_status) (rate(task_manager_http_requests_total[1m]))", "legendFormat": "{{http_status}}", "refId": "A"}]
+    }
+  ]
+}
